@@ -1,0 +1,55 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user roles and verification status.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["citizen", "admin", "donor", "contractor"],
+          "description": "The specific role of the user."
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "isVerified": {
+          "type": "boolean"
+        }
+      },
+      "required": ["role", "email"]
+    },
+    "Project": {
+      "title": "Infrastructure Project",
+      "description": "Details of an infrastructure project funded by the community.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["Roads", "Hospitals", "Housing", "Agriculture"] },
+        "totalCost": { "type": "number" },
+        "collectedAmount": { "type": "number" },
+        "guaranteeAmount": { "type": "number", "description": "80% of project value required from contractor." },
+        "status": { "type": "string", "enum": ["funding", "funded", "executing", "completed"] },
+        "location": { "type": "object" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User account data."
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Infrastructure projects and funding status."
+    }
+  }
+}
